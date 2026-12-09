@@ -14,7 +14,7 @@
   <img src="https://img.shields.io/badge/stack-Electron%20%2B%20React%20%2B%20Tiptap-purple" />
   <img src="https://img.shields.io/badge/licencia-MIT-green" />
   <img src="https://img.shields.io/badge/MCP-19%20herramientas-orange" />
-  <img src="https://img.shields.io/badge/tests-397%20unit%20%2B%2064%20E2E-brightgreen" />
+  <img src="https://img.shields.io/badge/tests-398%20unit%20%2B%2064%20E2E-brightgreen" />
   <img src="https://img.shields.io/badge/skills-15-blueviolet" />
 </p>
 

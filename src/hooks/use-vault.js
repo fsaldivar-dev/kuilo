@@ -123,11 +123,10 @@ export function useVault(editor) {
     editor.setSaveState("Página duplicada");
   };
 
-  const handleChangeVault = async () => {
-    if (!api?.openVaultDialog) return;
-    const result = await api.openVaultDialog();
-    if (!result.changed) return;
-    setVaultPath(result.vaultPath);
+  // Point the UI at a vault the main process has already switched to:
+  // vault name, package tree and the open page all come from the new vault.
+  const loadVault = async (nextVaultPath) => {
+    setVaultPath(nextVaultPath);
     setActiveDoc(null);
     editor.resetEditor();
     const tree = normalizeTree(await api.listTree());
@@ -139,6 +138,13 @@ export function useVault(editor) {
     } else {
       editor.setSaveState("Vault abierto");
     }
+  };
+
+  const handleChangeVault = async () => {
+    if (!api?.openVaultDialog) return;
+    const result = await api.openVaultDialog();
+    if (!result.changed) return;
+    await loadVault(result.vaultPath);
   };
 
   const openDocsFolder = async () => {
@@ -263,6 +269,7 @@ export function useVault(editor) {
     addDocToPackage,
     duplicateDoc,
     handleChangeVault,
+    loadVault,
     openDocsFolder,
     deleteDoc,
     executeDelete,
