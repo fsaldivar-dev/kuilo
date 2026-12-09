@@ -101,7 +101,9 @@ function App() {
       }
     }
 
-    await vault.refreshTree();
+    // The wizard's folder picker already switched the vault in main;
+    // show that vault (name, tree, start page) instead of the previous one.
+    await vault.loadVault(newVault);
 
     if (githubUrl && githubToken && api?.backupInit && api?.backupCommit && api?.backupPush) {
       editor.setSaveState("Configurando backup…");

@@ -42,6 +42,7 @@ Sidebar → **Nuevo proyecto**
 ### 5. Crear
 - Resumen de todo lo seleccionado
 - Click en **Crear proyecto** genera los paquetes y documentos
+- Al terminar, la carpeta elegida queda como vault activo: el sidebar muestra su nombre y sus paquetes, y se abre **Empieza aquí**
 
 ## Contenido guiado
 
